@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NURSELY — Student Dashboard &amp; INC Semesters</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'theme-teal': '#0EA5A4',
+        'theme-blue': '#2563EB',
+        'theme-amber': '#F59E0B',
+        'theme-pink': '#EC4899',
+        'ocean-bg': '#EEF7F8',
+        'ocean-ink': '#0D2B33',
+        'ocean-mute': '#5D7A82',
+        'ocean-line': '#D5E7EA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '18px',
+        'md': '24px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '54px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="antialiased">
+  <input class="rad" type="radio" name="th" id="th1" checked onchange="saveTheme('th1')">
+  <input class="rad" type="radio" name="th" id="th2" onchange="saveTheme('th2')">
+  <input class="rad" type="radio" name="th" id="th3" onchange="saveTheme('th3')">
+  <input class="rad" type="radio" name="th" id="th4" onchange="saveTheme('th4')">
+
+  <div class="app">
+    <div class="max-w-6xl mx-auto px-5 pb-14">
+      <!-- Top Nav -->
+      <nav class="flex items-center gap-5 py-5 flex-wrap">
+        <a href="StudentDashboardDesktop.html" class="flex items-center gap-2.5 font-extrabold text-title-lg tracking-tight">
+          <img src="../img1.png" alt="NURSELY logo" class="w-9 h-9 rounded-full object-contain bg-white p-0.5" style="border: 1px solid var(--line);">
+          <span>NURSELY</span>
+        </a>
+        <ul class="flex gap-1 mr-auto">
+          <li><a href="StudentDashboardDesktop.html" class="nav-pill on" id="nav-dashboard">Dashboard</a></li>
+          <li><a href="#semesters" class="nav-pill" id="nav-semesters">Semesters</a></li>
+          <li><a href="../index.html#exam-prep" class="nav-pill">Exam Prep</a></li>
+          <li><a href="../auth-login-register-desktop/AuthDesktop.html" class="nav-pill">Login / Portal</a></li>
+        </ul>
+        <div class="themes" role="group" aria-label="Color theme">
+          <label for="th1" title="Ocean"></label>
+          <label for="th2" title="Sunset"></label>
+          <label for="th3" title="Grape"></label>
+          <label for="th4" title="Night"></label>
+        </div>
+        <div role="group" aria-label="Language" class="inline-flex items-center rounded-full p-1" style="background: var(--card); border: 1px solid var(--line);">
+          <button type="button" id="lang-en-btn" onclick="setLang('en')" class="rounded-full px-3 py-1 font-label text-label-md" style="background: var(--c1); color: var(--on);">EN</button>
+          <button type="button" id="lang-hi-btn" onclick="setLang('hi')" class="rounded-full px-3 py-1 font-label text-label-md" style="color: var(--mute);">हिन्दी</button>
+        </div>
+        <a href="../auth-login-register-desktop/AuthDesktop.html" id="user-avatar" class="w-10 h-10 rounded-full grid place-items-center font-extrabold" style="background: var(--c3); color: #ffffff;" title="Student Profile">P</a>
+      </nav>
+
+      <!-- Dashboard Hero -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3.5 py-1.5 rounded-full font-extrabold text-label-md" style="background: var(--card); color: var(--c1); border: 1px solid var(--line);">
+            B.SC. NURSING · INC SYLLABUS · 2026
+          </span>
+          <h1 class="font-display text-display-lg tracking-tight">
+            <span class="en-txt">Welcome back, <span id="dash-user-name" style="background: var(--hero); -webkit-background-clip: text; background-clip: text; color: transparent;">Priya</span></span>
+            <span class="hi-txt hidden">वापसी पर स्वागत है, <span style="background: var(--hero); -webkit-background-clip: text; background-clip: text; color: transparent;">प्रिया</span></span>
+          </h1>
+          <p class="text-body-lg max-w-xl" style="color: var(--mute);">
+            <span class="en-txt">Track your INC semester modules, daily clinical logbook targets, and NORCET mock readiness in one place.</span>
+            <span class="hi-txt hidden">अपने INC सेमेस्टर विषय, क्लिनिकल लक्ष्य और NORCET मॉक तैयारी को एक ही स्थान पर ट्रैक करें।</span>
+          </p>
+          <div class="flex gap-3 pt-2 flex-wrap">
+            <a href="#semesters" class="hero-btn px-7 py-3.5 text-label-lg inline-block">Browse Semesters</a>
+            <a href="../index.html#exam-prep" class="out-btn px-6 py-3.5 text-label-lg inline-block">Open Mock Hub</a>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="stat p-3.5"><b class="text-headline-md tabular-nums block">Sem 4</b><small class="font-bold text-label-md" style="color: var(--mute);">Active Term</small></div>
+            <div class="stat p-3.5"><b class="text-headline-md tabular-nums block">84%</b><small class="font-bold text-label-md" style="color: var(--mute);">Syllabus Done</small></div>
+            <div class="stat p-3.5"><b class="text-headline-md tabular-nums block">18 Days</b><small class="font-bold text-label-md" style="color: var(--mute);">Study Streak</small></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="feat p-7">
+            <small class="opacity-90 font-bold tracking-wider text-label-sm">TODAY'S CLINICAL TARGET</small>
+            <h2 class="text-headline-md mt-1.5 mb-4 text-white">Medical-Surgical Nursing II</h2>
+            <div class="flex items-center justify-between gap-4">
+              <div class="font-bold text-body-md leading-relaxed">
+                3 Chapters left<br>
+                25 Pharmacology MCQs
+              </div>
+              <div class="rg" data-t="84%" style="--p: 84;"></div>
+            </div>
+            <a href="../index.html#mcq-panel" class="mt-5 block text-center w-full py-3 rounded-full bg-white font-extrabold text-label-lg" style="color: #0d2b33;">Practice Quick MCQ</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- INC Semesters Section -->
+      <section id="semesters" class="mt-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+          <div>
+            <h2 class="text-headline-md font-extrabold">
+              <span class="en-txt">INC B.Sc. Nursing Semesters</span>
+              <span class="hi-txt hidden">INC बी.एससी. नर्सिंग सेमेस्टर</span>
+            </h2>
+            <p class="text-body-md" style="color: var(--mute);">
+              <span class="en-txt">Select a semester to view core subjects, INC credit hours, and unit notes.</span>
+              <span class="hi-txt hidden">मुख्य विषय, क्रेडिट घंटे और यूनिट नोट्स देखने के लिए सेमेस्टर चुनें।</span>
+            </p>
+          </div>
+          <div class="inline-flex gap-1.5 p-1.5 rounded-full flex-wrap" style="background: var(--card); border: 1px solid var(--line);">
+            <button type="button" onclick="selectSemester(1, this)" class="pill-tab sem-tab" style="background: var(--c1); color: var(--on);">Sem 1–2</button>
+            <button type="button" onclick="selectSemester(2, this)" class="pill-tab sem-tab">Sem 3–4</button>
+            <button type="button" onclick="selectSemester(3, this)" class="pill-tab sem-tab">Sem 5–6</button>
+            <button type="button" onclick="selectSemester(4, this)" class="pill-tab sem-tab">Sem 7–8</button>
+          </div>
+        </div>
+
+        <div id="semester-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="m">
+            <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">SEM 1</em>
+            <h4 class="text-title-lg font-extrabold mt-8 mb-2">Anatomy &amp; Physiology</h4>
+            <p class="text-body-sm font-bold" style="color: var(--mute);">6 Credits · 12 Units</p>
+            <span class="go">→</span>
+          </div>
+          <div class="m">
+            <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">SEM 1</em>
+            <h4 class="text-title-lg font-extrabold mt-8 mb-2">Nursing Foundations I</h4>
+            <p class="text-body-sm font-bold" style="color: var(--mute);">8 Credits · Clinical Lab</p>
+            <span class="go">→</span>
+          </div>
+          <div class="m">
+            <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">SEM 2</em>
+            <h4 class="text-title-lg font-extrabold mt-8 mb-2">Applied Biochemistry</h4>
+            <p class="text-body-sm font-bold" style="color: var(--mute);">4 Credits · Nutrition</p>
+            <span class="go">→</span>
+          </div>
+          <div class="m">
+            <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">SEM 2</em>
+            <h4 class="text-title-lg font-extrabold mt-8 mb-2">Health &amp; Nursing Informatics</h4>
+            <p class="text-body-sm font-bold" style="color: var(--mute);">3 Credits · Practical</p>
+            <span class="go">→</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="mt-9 p-6 rounded-md" style="background: var(--card); border: 1px solid var(--line);">
+        <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+          <h3 class="text-headline-md font-extrabold">Recent Mock &amp; Study Log</h3>
+          <a href="../index.html#exam-prep" class="font-bold text-label-lg" style="color: var(--c1);">View all mocks →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="stat p-4">
+            <span class="text-label-sm font-extrabold" style="color: var(--c1);">NORCET-8</span>
+            <h4 class="text-title-md font-extrabold mt-1">Pharmacology Mini Test</h4>
+            <p class="text-body-sm mt-1" style="color: var(--mute);">Score: 22 / 25 · 88% Accuracy</p>
+          </div>
+          <div class="stat p-4">
+            <span class="text-label-sm font-extrabold" style="color: var(--c2);">B.SC. SEM 4</span>
+            <h4 class="text-title-md font-extrabold mt-1">Adult Health Nursing II</h4>
+            <p class="text-body-sm mt-1" style="color: var(--mute);">Completed Unit 5: Cardiac Care</p>
+          </div>
+          <div class="stat p-4">
+            <span class="text-label-sm font-extrabold" style="color: var(--c3);">CHO SERIES</span>
+            <h4 class="text-title-md font-extrabold mt-1">Community Health Paper</h4>
+            <p class="text-body-sm mt-1" style="color: var(--mute);">Score: 69 / 80 · 86% Accuracy</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../code.js"></script>
+</body></html>

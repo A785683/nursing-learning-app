@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NURSELY — INC Exam Prep &amp; Mock Test Hub (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'theme-teal': '#0EA5A4',
+        'theme-blue': '#2563EB',
+        'theme-amber': '#F59E0B',
+        'theme-pink': '#EC4899',
+        'ocean-bg': '#EEF7F8',
+        'ocean-ink': '#0D2B33',
+        'ocean-mute': '#5D7A82',
+        'ocean-line': '#D5E7EA',
+        'light-primary': '#0EA5A4',
+        'light-on-primary': '#2D2D2D',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#0D2B33',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#1B1200',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#EEF7F8',
+        'light-surface-container': '#E0F2F4',
+        'light-surface-container-high': '#D5E7EA',
+        'light-on-surface': '#0D2B33',
+        'light-on-surface-variant': '#46636B',
+        'light-outline': '#5D7A82',
+        'light-outline-variant': '#D5E7EA',
+        'light-error': '#E11D48',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#22D3EE',
+        'dark-on-primary': '#06121C',
+        'dark-primary-container': '#083344',
+        'dark-on-primary-container': '#CFFAFE',
+        'dark-secondary': '#A78BFA',
+        'dark-on-secondary': '#0B1220',
+        'dark-secondary-container': '#2E1065',
+        'dark-on-secondary-container': '#EDE9FE',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#1B1200',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#131C30',
+        'dark-surface-container': '#1A2640',
+        'dark-surface-container-high': '#222F4B',
+        'dark-on-surface': '#E8EEFC',
+        'dark-on-surface-variant': '#9AA8C7',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#222F4B',
+        'dark-error': '#FB7185',
+        'dark-on-error': '#1F0409',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '18px',
+        'md': '24px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '54px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['36px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '250ms',
+        'surface-enter': '500ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+  <input class="rad" type="radio" name="th" id="th1" checked onchange="saveTheme(&#39;th1&#39;)">
+  <input class="rad" type="radio" name="th" id="th2" onchange="saveTheme(&#39;th2&#39;)">
+  <input class="rad" type="radio" name="th" id="th3" onchange="saveTheme(&#39;th3&#39;)">
+  <input class="rad" type="radio" name="th" id="th4" onchange="saveTheme(&#39;th4&#39;)">
+
+  <input class="rad" type="radio" name="t" id="t1" checked>
+  <input class="rad" type="radio" name="t" id="t2">
+  <input class="rad" type="radio" name="t" id="t3">
+  <input class="rad" type="radio" name="t" id="t4">
+
+  <div class="app">
+    <div class="max-w-6xl mx-auto px-5 pb-14">
+      <!-- Top Nav -->
+      <nav class="flex items-center gap-5 py-5 flex-wrap">
+        <a href="student-dashboard-desktop/StudentDashboardDesktop.html" class="flex items-center gap-2.5 font-extrabold text-title-lg tracking-tight">
+          <img src="img1.png" alt="NURSELY logo" class="w-9 h-9 rounded-full object-contain bg-white p-0.5" style="border: 1px solid var(--line);">
+          <span>NURSELY</span>
+        </a>
+        <ul class="flex gap-1 mr-auto">
+          <li><a href="student-dashboard-desktop/StudentDashboardDesktop.html" class="nav-pill">Dashboard</a></li>
+          <li><a href="student-dashboard-desktop/StudentDashboardDesktop.html#semesters" class="nav-pill">Semesters</a></li>
+          <li><a href="#exam-prep" class="nav-pill on">Exam Prep</a></li>
+          <li><a href="auth-login-register-desktop/AuthDesktop.html" class="nav-pill">Login / Portal</a></li>
+        </ul>
+        <div class="themes" role="group" aria-label="Color theme">
+          <label for="th1" title="Ocean"></label>
+          <label for="th2" title="Sunset"></label>
+          <label for="th3" title="Grape"></label>
+          <label for="th4" title="Night"></label>
+        </div>
+        <div role="group" aria-label="Language" class="inline-flex items-center rounded-full p-1" style="background: var(--card); border: 1px solid var(--line);">
+          <button type="button" id="lang-en-btn" onclick="setLang(&#39;en&#39;)" class="rounded-full px-3 py-1 font-label text-label-md" style="background: var(--c1); color: var(--on);">EN</button>
+          <button type="button" id="lang-hi-btn" onclick="setLang(&#39;hi&#39;)" class="rounded-full px-3 py-1 font-label text-label-md" style="color: var(--mute);">हिन्दी</button>
+        </div>
+        <div class="w-10 h-10 rounded-full grid place-items-center font-extrabold" style="background: var(--c3); color: #ffffff;">P</div>
+      </nav>
+
+      <!-- Hero -->
+      <section id="exam-prep" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block px-3.5 py-1.5 rounded-full font-extrabold text-label-md" style="background: var(--card); color: var(--c1); border: 1px solid var(--line);">
+            NORCET · CHO · INC
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg tracking-tight">
+            Mock tests,<br>
+            <span style="background: var(--hero); -webkit-background-clip: text; background-clip: text; color: transparent;">made simple.</span>
+          </h1>
+          <p class="text-body-lg max-w-md" style="color: var(--mute);">
+            <span class="en-txt">Practise like the real exam. Learn from every answer with simple EN / हिन्दी rationales.</span>
+            <span class="hi-txt hidden">असली परीक्षा जैसा अभ्यास करें और हर उत्तर का सरल हिंदी व अंग्रेजी विवरण समझें।</span>
+          </p>
+          <div class="flex gap-3 pt-2 flex-wrap">
+            <button type="button" onclick="openSampleMCQ()" class="hero-btn px-7 py-3.5 text-label-lg">Start a mock</button>
+            <button type="button" onclick="openSampleMCQ()" class="out-btn px-6 py-3.5 text-label-lg">Free PYQs</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="stat p-3.5"><b class="text-headline-md tabular-nums block">78%</b><small class="font-bold text-label-md" style="color: var(--mute);">Accuracy</small></div>
+            <div class="stat p-3.5"><b class="text-headline-md tabular-nums block">14</b><small class="font-bold text-label-md" style="color: var(--mute);">Tests Done</small></div>
+            <div class="stat p-3.5"><b class="text-headline-md tabular-nums block">Top 12%</b><small class="font-bold text-label-md" style="color: var(--mute);">All-India</small></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative min-h-[340px] grid place-items-center">
+          <div class="blob" style="width:200px;height:200px;background:var(--c3);top:0;right:6%;opacity:.75;"></div>
+          <div class="blob" style="width:130px;height:130px;background:var(--c4);bottom:2%;left:6%;opacity:.8;animation-delay:-3s;"></div>
+          <div class="feat relative w-full max-w-sm p-7">
+            <small class="opacity-90 font-bold tracking-wider text-label-sm">FEATURED · NORCET-8</small>
+            <h2 class="text-headline-md mt-1.5 mb-5 text-white">Grand Nursing Officer Mock #15</h2>
+            <div class="flex items-center justify-between">
+              <div class="font-bold text-body-md leading-relaxed">100 MCQs<br>90 minutes</div>
+              <div class="rg" data-t="78%"></div>
+            </div>
+            <button type="button" onclick="openSampleMCQ()" class="mt-5 w-full py-3 rounded-full bg-white font-extrabold text-label-lg" style="color: #0d2b33;">Start now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mock Series Filter + 4 Cards -->
+      <div class="flex items-center justify-between gap-4 flex-wrap mt-6 mb-4">
+        <h3 class="text-headline-md font-extrabold">Mock series</h3>
+        <div class="inline-flex gap-1.5 p-1.5 rounded-full" style="background: var(--card); border: 1px solid var(--line);">
+          <label for="t1" class="pill-tab">All</label>
+          <label for="t2" class="pill-tab">NORCET</label>
+          <label for="t3" class="pill-tab">CHO &amp; Staff Nurse</label>
+          <label for="t4" class="pill-tab">INC Semesters</label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="m n" onclick="openSampleMCQ()">
+          <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">NORCET</em>
+          <h4 class="text-title-lg font-extrabold mt-10 mb-2">AIIMS Mock #15</h4>
+          <p class="text-body-sm font-bold" style="color: var(--mute);">100 MCQs · 90 min</p>
+          <span class="go">→</span>
+        </div>
+        <div class="m c" onclick="openSampleMCQ()">
+          <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">CHO</em>
+          <h4 class="text-title-lg font-extrabold mt-10 mb-2">Community Health Mock</h4>
+          <p class="text-body-sm font-bold" style="color: var(--mute);">80 MCQs · 60 min</p>
+          <span class="go">→</span>
+        </div>
+        <div class="m i" onclick="openSampleMCQ()">
+          <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">B.Sc. SEM 4</em>
+          <h4 class="text-title-lg font-extrabold mt-10 mb-2">Med-Surg Paper</h4>
+          <p class="text-body-sm font-bold" style="color: var(--mute);">75 marks · INC</p>
+          <span class="go">→</span>
+        </div>
+        <div class="m c" onclick="openSampleMCQ()">
+          <em class="not-italic inline-block px-2.5 py-0.5 rounded-full text-label-sm font-extrabold text-white tracking-wider" style="background: var(--k);">STAFF NURSE</em>
+          <h4 class="text-title-lg font-extrabold mt-10 mb-2">GNM &amp; ANM Set</h4>
+          <p class="text-body-sm font-bold" style="color: var(--mute);">60 MCQs · EN / हिन्दी</p>
+          <span class="go">→</span>
+        </div>
+      </div>
+
+      <!-- Interactive Live MCQ Preview -->
+      <section id="mcq-panel" class="mt-8 p-6 rounded-md" style="background: var(--card); border: 1px solid var(--line);">
+        <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+          <span class="px-3 py-1 rounded-full font-extrabold text-label-sm" style="background: color-mix(in srgb, var(--c1) 16%, var(--card)); color: var(--ink);">LIVE PRACTICE · Q1 OF 100</span>
+          <span class="font-mono text-mono-sm" style="color: var(--mute);">NORCET-8 · Pharmacology</span>
+        </div>
+        <p class="text-title-md font-bold mb-4">
+          <span class="en-txt">Which electrolyte imbalance increases the risk of Digoxin toxicity in a cardiac ward patient?</span>
+          <span class="hi-txt hidden">कार्डियक वार्ड के मरीज में किस इलेक्ट्रोलाइट असंतुलन से डिगॉक्सिन (Digoxin) विषाक्तता का खतरा बढ़ जाता है?</span>
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <button type="button" onclick="checkMcq(false, this)" class="text-left p-3.5 rounded-DEFAULT font-bold text-body-md transition-all" style="background: var(--bg); border: 1.5px solid var(--line);">A. Hyperkalemia</button>
+          <button type="button" onclick="checkMcq(true, this)" class="text-left p-3.5 rounded-DEFAULT font-bold text-body-md transition-all" style="background: var(--bg); border: 1.5px solid var(--line);">B. Hypokalemia</button>
+          <button type="button" onclick="checkMcq(false, this)" class="text-left p-3.5 rounded-DEFAULT font-bold text-body-md transition-all" style="background: var(--bg); border: 1.5px solid var(--line);">C. Hypernatremia</button>
+          <button type="button" onclick="checkMcq(false, this)" class="text-left p-3.5 rounded-DEFAULT font-bold text-body-md transition-all" style="background: var(--bg); border: 1.5px solid var(--line);">D. Hypocalcemia</button>
+        </div>
+        <p id="mcq-feedback" class="hidden mt-4 p-3.5 rounded-DEFAULT text-body-md font-bold" style="background: color-mix(in srgb, var(--c1) 14%, var(--card)); color: var(--ink);"></p>
+      </section>
+
+      <!-- Subject Accuracy Rings -->
+      <div class="mt-9 mb-4"><h3 class="text-headline-md font-extrabold">Subject accuracy</h3></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="acc-card"><div class="rg" style="--v: 91;" data-t="91%"></div><b class="text-body-md">Anatomy</b></div>
+        <div class="acc-card"><div class="rg" style="--v: 86;" data-t="86%"></div><b class="text-body-md">Community Health</b></div>
+        <div class="acc-card"><div class="rg" style="--v: 82;" data-t="82%"></div><b class="text-body-md">Med-Surg</b></div>
+        <div class="acc-card"><div class="rg" style="--v: 74;" data-t="74%"></div><b class="text-body-md">Midwifery</b></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="code.js"></script>
+
+
+</body></html>

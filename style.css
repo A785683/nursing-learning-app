@@ -1,0 +1,81 @@
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+.rad { position: absolute; opacity: 0; pointer-events: none; }
+
+.app {
+  --bg: #eef7f8; --ink: #0d2b33; --mute: #46636b; --card: #ffffff; --line: #d5e7ea;
+  --c1: #0b7776; --c2: #1d4ed8; --c3: #b45309; --c4: #be185d;
+  --hero: linear-gradient(135deg, #0b7776, #1d4ed8); --on: #ffffff;
+  background: var(--bg); color: var(--ink); min-height: 1024px;
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  transition: background 0.45s, color 0.45s; overflow-x: hidden;
+}
+#th2:checked ~ .app {
+  --bg: #fff4ec; --ink: #3a1a10; --mute: #7c4938; --card: #ffffff; --line: #f6d9c8;
+  --c1: #ea580c; --c2: #e11d48; --c3: #ca8a04; --c4: #7c3aed;
+  --hero: linear-gradient(135deg, #f97316, #e11d48); --on: #ffffff;
+}
+#th3:checked ~ .app {
+  --bg: #f4f0ff; --ink: #241346; --mute: #5f4f85; --card: #ffffff; --line: #e1d8f7;
+  --c1: #7c3aed; --c2: #db2777; --c3: #0284c7; --c4: #059669;
+  --hero: linear-gradient(135deg, #7c3aed, #db2777); --on: #ffffff;
+}
+#th4:checked ~ .app {
+  --bg: #0b1220; --ink: #e8eefc; --mute: #9aa8c7; --card: #131c30; --line: #222f4b;
+  --c1: #22d3ee; --c2: #a78bfa; --c3: #fbbf24; --c4: #fb7185;
+  --hero: linear-gradient(135deg, #0891b2, #6d28d9); --on: #06121c;
+}
+
+.nav-pill { padding: 8px 14px; border-radius: 99px; color: var(--mute); font-weight: 700; font-size: 13px; transition: all 0.25s; }
+.nav-pill:hover { background: var(--card); color: var(--c1); transform: translateY(-1px); }
+.nav-pill.on { background: var(--c1); color: var(--on); }
+
+.themes { display: flex; gap: 8px; padding: 6px; background: var(--card); border-radius: 99px; border: 1px solid var(--line); }
+.themes label { width: 20px; height: 20px; border-radius: 50%; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; }
+.themes label:hover { transform: scale(1.25); }
+[for="th1"] { background: linear-gradient(135deg, #0ea5a4, #2563eb); }
+[for="th2"] { background: linear-gradient(135deg, #f97316, #e11d48); }
+[for="th3"] { background: linear-gradient(135deg, #7c3aed, #db2777); }
+[for="th4"] { background: linear-gradient(135deg, #22d3ee, #0b1220); }
+#th1:checked ~ .app [for="th1"],
+#th2:checked ~ .app [for="th2"],
+#th3:checked ~ .app [for="th3"],
+#th4:checked ~ .app [for="th4"] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--c1); }
+
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes drift { 50% { transform: translate(18px, -14px) scale(1.08); } }
+@keyframes ring { from { --p: 0; } }
+.blob { position: absolute; border-radius: 50%; filter: blur(2px); animation: drift 7s ease-in-out infinite; }
+.feat { background: var(--hero); color: #ffffff; border-radius: 28px; box-shadow: 0 30px 50px -20px var(--c2); animation: float 5s ease-in-out infinite; }
+.rg { --p: 78; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#ffffff calc(var(--p) * 1%), rgba(255, 255, 255, 0.25) 0); animation: ring 1.4s 0.4s both; position: relative; }
+.rg::after { content: attr(data-t); position: absolute; inset: 9px; border-radius: 50%; background: var(--c2); display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #ffffff; }
+
+.hero-btn { background: var(--hero); color: #ffffff; border-radius: 99px; font-weight: 800; box-shadow: 0 10px 24px -8px var(--c1); transition: transform 0.25s, box-shadow 0.25s; }
+.hero-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -8px var(--c1); }
+.out-btn { background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: 99px; font-weight: 800; transition: border-color 0.25s, color 0.25s; }
+.out-btn:hover { border-color: var(--c1); color: var(--c1); }
+
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; transition: transform 0.3s, background 0.3s; }
+.stat:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--c1) 14%, var(--card)); }
+
+.pill-tab { padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 13px; color: var(--mute); cursor: pointer; transition: all 0.25s; }
+.pill-tab:hover { color: var(--c1); background: var(--bg); }
+#t1:checked ~ .app [for="t1"], #t2:checked ~ .app [for="t2"], #t3:checked ~ .app [for="t3"], #t4:checked ~ .app [for="t4"] { background: var(--c1); color: var(--on); }
+#t2:checked ~ .app .m:not(.n), #t3:checked ~ .app .m:not(.c), #t4:checked ~ .app .m:not(.i) { display: none; }
+
+.m { --k: var(--c1); position: relative; padding: 22px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); overflow: hidden; cursor: pointer; transition: transform 0.35s, box-shadow 0.35s; }
+.m:nth-child(2) { --k: var(--c2); } .m:nth-child(3) { --k: var(--c3); } .m:nth-child(4) { --k: var(--c4); }
+.m::before { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: var(--k); right: -40px; top: -40px; opacity: 0.92; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.m:hover { transform: translateY(-8px); box-shadow: 0 22px 34px -16px var(--k); }
+.m:hover::before { transform: scale(8); }
+.m > * { position: relative; }
+.m:hover h4, .m:hover p { color: #ffffff; }
+.m .go { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--k); color: #ffffff; margin-top: 16px; font-weight: 800; transition: transform 0.3s, background 0.3s, color 0.3s; }
+.m:hover .go { background: #ffffff; color: var(--k); transform: translateX(6px); }
+
+.acc-card { --k: var(--c1); padding: 22px 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); text-align: center; transition: transform 0.3s, background 0.3s; }
+.acc-card:nth-child(2) { --k: var(--c2); } .acc-card:nth-child(3) { --k: var(--c3); } .acc-card:nth-child(4) { --k: var(--c4); }
+.acc-card:hover { transform: translateY(-5px); background: color-mix(in srgb, var(--k) 14%, var(--card)); }
+.acc-card .rg { --p: var(--v); margin: 0 auto 14px; background: conic-gradient(var(--k) calc(var(--p) * 1%), var(--line) 0); }
+.acc-card .rg::after { background: var(--card); color: var(--ink); font-size: 18px; }
+  
